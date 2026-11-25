@@ -107,6 +107,34 @@ export class Accounts extends APIResource {
   ): APIPromise<AccountStatus> {
     return this._client.get(path`/accounts/${accountID}/status`, { query, ...options });
   }
+
+  /**
+   * Returns priced usage for an account between `start_time` (inclusive) and
+   * `end_time` (exclusive).
+   *
+   * Both times must be whole UTC minutes and must fall within the last year. The
+   * window may span at most 90 days. Prices use the project's current plan rates.
+   * Phone number, campaign, and recording storage charges are included when their
+   * billing time falls in the window.
+   *
+   * @example
+   * ```ts
+   * const accountUsage = await client.accounts.retrieveUsage(
+   *   'acct_01j9a43avnfqzbjfch6pygv1td',
+   *   {
+   *     end_time: '2026-04-09T16:03:00Z',
+   *     start_time: '2026-04-09T15:03:00Z',
+   *   },
+   * );
+   * ```
+   */
+  retrieveUsage(
+    accountID: string,
+    query: AccountRetrieveUsageParams,
+    options?: RequestOptions,
+  ): APIPromise<AccountUsage> {
+    return this._client.get(path`/accounts/${accountID}/usage`, { query, ...options });
+  }
 }
 
 export type AccountsCursor = Cursor<Account>;
@@ -202,6 +230,81 @@ export namespace AccountStatus {
 }
 
 /**
+ * Priced usage for an account over a requested window.
+ */
+export interface AccountUsage {
+  /**
+   * Exclusive end of the window, in UTC.
+   */
+  end_time: string;
+
+  line_items: Array<AccountUsage.LineItem>;
+
+  /**
+   * Inclusive start of the window, in UTC.
+   */
+  start_time: string;
+
+  /**
+   * Formatted USD total, such as "$1.25".
+   */
+  total: string;
+}
+
+export namespace AccountUsage {
+  export interface LineItem {
+    /**
+     * Billing category for the line.
+     */
+    category:
+      | 'sms'
+      | 'mms'
+      | 'secure_messages'
+      | 'voice'
+      | 'phone_numbers'
+      | 'number_lookups'
+      | 'recording'
+      | 'campaigns'
+      | 'registrations'
+      | 'verifications';
+
+    /**
+     * Number of units in the window.
+     */
+    count: number;
+
+    /**
+     * Description of the line.
+     */
+    item: string;
+
+    /**
+     * Formatted USD total for the line, such as "$1.25".
+     */
+    total_price: string;
+
+    /**
+     * Unit represented by count.
+     */
+    unit:
+      | 'segment'
+      | 'message'
+      | 'minute'
+      | 'phone_number'
+      | 'lookup'
+      | 'campaign'
+      | 'brand'
+      | 'verification'
+      | 'fee';
+
+    /**
+     * Formatted USD price for one unit, such as "$0.0079".
+     */
+    unit_price: string;
+  }
+}
+
+/**
  * The legal entity on whose behalf the account will be operated.
  */
 export interface Organization {
@@ -233,18 +336,27 @@ export interface Organization {
 
   /**
    * The value of the identifier whose type is specified in the identifier_type
-   * field. For EIN, can be formatted with or without the hyphen. For CBN, must be
-   * exactly 9 digits. For VAT, provide only the numeric portion, between 2 and 20
-   * digits.
+   * field. For EIN, can be formatted with or without the hyphen. For CBN, provide 9
+   * digits; spaces and hyphens are removed. For canadian_registry_id, provide 2 to
+   * 21 characters including any letters, leading zeros, spaces, or hyphens (e.g.
+   * BC1234567). For VAT, provide only the numeric portion, between 2 and 20 digits.
    */
   identifier: string | null;
 
   /**
    * The type of identifier being provided for the organization. Use "ein" for US
-   * organizations, "cbn" for Canadian organizations, or "vat" for supported
-   * international organizations.
+   * organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+   * for a Canadian corporation number or Registry ID, or "vat" for supported
+   * international organizations. For Canadian organizations, prefer the BN if it
+   * appears in
+   * [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+   * [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+   * site shows the BN, use the corporation number or Registry ID from the business
+   * listing. If the business is not listed in either registry, email registration
+   * documentation to support@surge.app; an additional $11 appeal fee is required to
+   * register.
    */
-  identifier_type: 'ein' | 'cbn' | 'vat' | null;
+  identifier_type: 'ein' | 'cbn' | 'canadian_registry_id' | 'vat' | null;
 
   /**
    * The industry in which the organization operates.
@@ -517,18 +629,27 @@ export namespace AccountCreateParams {
 
     /**
      * The value of the identifier whose type is specified in the identifier_type
-     * field. For EIN, can be formatted with or without the hyphen. For CBN, must be
-     * exactly 9 digits. For VAT, provide only the numeric portion, between 2 and 20
-     * digits.
+     * field. For EIN, can be formatted with or without the hyphen. For CBN, provide 9
+     * digits; spaces and hyphens are removed. For canadian_registry_id, provide 2 to
+     * 21 characters including any letters, leading zeros, spaces, or hyphens (e.g.
+     * BC1234567). For VAT, provide only the numeric portion, between 2 and 20 digits.
      */
     identifier?: string | null;
 
     /**
      * The type of identifier being provided for the organization. Use "ein" for US
-     * organizations, "cbn" for Canadian organizations, or "vat" for supported
-     * international organizations.
+     * organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+     * for a Canadian corporation number or Registry ID, or "vat" for supported
+     * international organizations. For Canadian organizations, prefer the BN if it
+     * appears in
+     * [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+     * [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+     * site shows the BN, use the corporation number or Registry ID from the business
+     * listing. If the business is not listed in either registry, email registration
+     * documentation to support@surge.app; an additional $11 appeal fee is required to
+     * register.
      */
-    identifier_type?: 'ein' | 'cbn' | 'vat' | null;
+    identifier_type?: 'ein' | 'cbn' | 'canadian_registry_id' | 'vat' | null;
 
     /**
      * The industry in which the organization operates.
@@ -805,18 +926,27 @@ export namespace AccountUpdateParams {
 
     /**
      * The value of the identifier whose type is specified in the identifier_type
-     * field. For EIN, can be formatted with or without the hyphen. For CBN, must be
-     * exactly 9 digits. For VAT, provide only the numeric portion, between 2 and 20
-     * digits.
+     * field. For EIN, can be formatted with or without the hyphen. For CBN, provide 9
+     * digits; spaces and hyphens are removed. For canadian_registry_id, provide 2 to
+     * 21 characters including any letters, leading zeros, spaces, or hyphens (e.g.
+     * BC1234567). For VAT, provide only the numeric portion, between 2 and 20 digits.
      */
     identifier?: string | null;
 
     /**
      * The type of identifier being provided for the organization. Use "ein" for US
-     * organizations, "cbn" for Canadian organizations, or "vat" for supported
-     * international organizations.
+     * organizations, "cbn" for a Canadian Business Number or "canadian_registry_id"
+     * for a Canadian corporation number or Registry ID, or "vat" for supported
+     * international organizations. For Canadian organizations, prefer the BN if it
+     * appears in
+     * [Corporations Canada](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html) or
+     * [Canada's Business Registries](https://ised-isde.canada.ca/cbr-rec/). If neither
+     * site shows the BN, use the corporation number or Registry ID from the business
+     * listing. If the business is not listed in either registry, email registration
+     * documentation to support@surge.app; an additional $11 appeal fee is required to
+     * register.
      */
-    identifier_type?: 'ein' | 'cbn' | 'vat' | null;
+    identifier_type?: 'ein' | 'cbn' | 'canadian_registry_id' | 'vat' | null;
 
     /**
      * The industry in which the organization operates.
@@ -1037,15 +1167,29 @@ export interface AccountRetrieveStatusParams {
   capabilities?: Array<'local_messaging' | 'toll_free_messaging'>;
 }
 
+export interface AccountRetrieveUsageParams {
+  /**
+   * Exclusive end of the window. Must be a whole UTC minute.
+   */
+  end_time: string;
+
+  /**
+   * Inclusive start of the window. Must be a whole UTC minute.
+   */
+  start_time: string;
+}
+
 export declare namespace Accounts {
   export {
     type Account as Account,
     type AccountStatus as AccountStatus,
+    type AccountUsage as AccountUsage,
     type Organization as Organization,
     type AccountsCursor as AccountsCursor,
     type AccountCreateParams as AccountCreateParams,
     type AccountUpdateParams as AccountUpdateParams,
     type AccountListParams as AccountListParams,
     type AccountRetrieveStatusParams as AccountRetrieveStatusParams,
+    type AccountRetrieveUsageParams as AccountRetrieveUsageParams,
   };
 }

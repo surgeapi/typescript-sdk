@@ -10,6 +10,7 @@ Types:
 
 - <code><a href="./src/resources/accounts.ts">Account</a></code>
 - <code><a href="./src/resources/accounts.ts">AccountStatus</a></code>
+- <code><a href="./src/resources/accounts.ts">AccountUsage</a></code>
 - <code><a href="./src/resources/accounts.ts">Organization</a></code>
 
 Methods:
@@ -20,6 +21,7 @@ Methods:
 - <code title="get /accounts">client.accounts.<a href="./src/resources/accounts.ts">list</a>({ ...params }) -> AccountsCursor</code>
 - <code title="delete /accounts/{id}">client.accounts.<a href="./src/resources/accounts.ts">archive</a>(id) -> Account</code>
 - <code title="get /accounts/{account_id}/status">client.accounts.<a href="./src/resources/accounts.ts">retrieveStatus</a>(accountID, { ...params }) -> AccountStatus</code>
+- <code title="get /accounts/{account_id}/usage">client.accounts.<a href="./src/resources/accounts.ts">retrieveUsage</a>(accountID, { ...params }) -> AccountUsage</code>
 
 # Attachments
 
@@ -52,6 +54,18 @@ Types:
 Methods:
 
 - <code title="post /accounts/{account_id}/blasts">client.blasts.<a href="./src/resources/blasts.ts">create</a>(accountID, { ...params }) -> Blast</code>
+
+# BlockedContacts
+
+Types:
+
+- <code><a href="./src/resources/blocked-contacts.ts">BlockedContact</a></code>
+
+Methods:
+
+- <code title="post /accounts/{account_id}/blocked_contacts">client.blockedContacts.<a href="./src/resources/blocked-contacts.ts">create</a>(accountID, { ...params }) -> BlockedContact</code>
+- <code title="get /accounts/{account_id}/blocked_contacts">client.blockedContacts.<a href="./src/resources/blocked-contacts.ts">list</a>(accountID, { ...params }) -> BlockedContactsCursor</code>
+- <code title="delete /blocked_contacts/{id}">client.blockedContacts.<a href="./src/resources/blocked-contacts.ts">delete</a>(id) -> BlockedContact</code>
 
 # Campaigns
 
@@ -172,6 +186,7 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/webhooks.ts">CallEndedWebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">CallFlowEventCreatedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignApprovedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignRejectedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignSubmittedWebhookEvent</a></code>

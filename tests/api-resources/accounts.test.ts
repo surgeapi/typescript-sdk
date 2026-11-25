@@ -139,4 +139,27 @@ describe('resource accounts', () => {
       ),
     ).rejects.toThrow(Surge.NotFoundError);
   });
+
+  // Mock server tests are disabled
+  test.skip('retrieveUsage: only required params', async () => {
+    const responsePromise = client.accounts.retrieveUsage('acct_01j9a43avnfqzbjfch6pygv1td', {
+      end_time: '2026-04-09T16:03:00Z',
+      start_time: '2026-04-09T15:03:00Z',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('retrieveUsage: required and optional params', async () => {
+    const response = await client.accounts.retrieveUsage('acct_01j9a43avnfqzbjfch6pygv1td', {
+      end_time: '2026-04-09T16:03:00Z',
+      start_time: '2026-04-09T15:03:00Z',
+    });
+  });
 });

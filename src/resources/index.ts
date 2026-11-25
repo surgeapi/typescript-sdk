@@ -5,11 +5,13 @@ export {
   Accounts,
   type Account,
   type AccountStatus,
+  type AccountUsage,
   type Organization,
   type AccountCreateParams,
   type AccountUpdateParams,
   type AccountListParams,
   type AccountRetrieveStatusParams,
+  type AccountRetrieveUsageParams,
   type AccountsCursor,
 } from './accounts';
 export { Attachments, type AttachmentGetFileResponse } from './attachments';
@@ -21,6 +23,13 @@ export {
   type AudienceListContactsParams,
 } from './audiences';
 export { Blasts, type Blast, type BlastCreateParams } from './blasts';
+export {
+  BlockedContacts,
+  type BlockedContact,
+  type BlockedContactCreateParams,
+  type BlockedContactListParams,
+  type BlockedContactsCursor,
+} from './blocked-contacts';
 export {
   Campaigns,
   type Campaign,
@@ -94,6 +103,7 @@ export {
 export {
   Webhooks,
   type CallEndedWebhookEvent,
+  type CallFlowEventCreatedWebhookEvent,
   type CampaignApprovedWebhookEvent,
   type CampaignRejectedWebhookEvent,
   type CampaignSubmittedWebhookEvent,

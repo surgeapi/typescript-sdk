@@ -129,6 +129,7 @@ export namespace RecordingRetrieveResponse {
      * The status of the call
      */
     status:
+      | 'blocked'
       | 'busy'
       | 'canceled'
       | 'completed'
@@ -190,6 +191,7 @@ export namespace RecordingListResponse {
      * The status of the call
      */
     status:
+      | 'blocked'
       | 'busy'
       | 'canceled'
       | 'completed'
@@ -251,6 +253,7 @@ export namespace RecordingDeleteResponse {
      * The status of the call
      */
     status:
+      | 'blocked'
       | 'busy'
       | 'canceled'
       | 'completed'

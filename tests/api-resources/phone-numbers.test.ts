@@ -57,10 +57,8 @@ describe('resource phoneNumbers', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('listAvailableNumbers: only required params', async () => {
-    const responsePromise = client.phoneNumbers.listAvailableNumbers('acct_01j9a43avnfqzbjfch6pygv1td', {
-      type: 'local',
-    });
+  test.skip('listAvailableNumbers', async () => {
+    const responsePromise = client.phoneNumbers.listAvailableNumbers('acct_01j9a43avnfqzbjfch6pygv1td');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -71,14 +69,21 @@ describe('resource phoneNumbers', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('listAvailableNumbers: required and optional params', async () => {
-    const response = await client.phoneNumbers.listAvailableNumbers('acct_01j9a43avnfqzbjfch6pygv1td', {
-      type: 'local',
-      after: 'after',
-      area_code: '801',
-      before: 'before',
-      country: 'US',
-    });
+  test.skip('listAvailableNumbers: request options and params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.phoneNumbers.listAvailableNumbers(
+        'acct_01j9a43avnfqzbjfch6pygv1td',
+        {
+          after: 'after',
+          area_code: '801',
+          before: 'before',
+          country: 'US',
+          type: 'local',
+        },
+        { path: '/_stainless_unknown_path' },
+      ),
+    ).rejects.toThrow(Surge.NotFoundError);
   });
 
   // Mock server tests are disabled

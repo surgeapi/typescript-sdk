@@ -24,8 +24,10 @@ import {
   AccountCreateParams,
   AccountListParams,
   AccountRetrieveStatusParams,
+  AccountRetrieveUsageParams,
   AccountStatus,
   AccountUpdateParams,
+  AccountUsage,
   Accounts,
   AccountsCursor,
   Organization,
@@ -39,6 +41,13 @@ import {
   Audiences,
 } from './resources/audiences';
 import { Blast, BlastCreateParams, Blasts } from './resources/blasts';
+import {
+  BlockedContact,
+  BlockedContactCreateParams,
+  BlockedContactListParams,
+  BlockedContacts,
+  BlockedContactsCursor,
+} from './resources/blocked-contacts';
 import {
   Campaign,
   CampaignCreateParams,
@@ -111,6 +120,7 @@ import {
 } from './resources/verifications';
 import {
   CallEndedWebhookEvent,
+  CallFlowEventCreatedWebhookEvent,
   CampaignApprovedWebhookEvent,
   CampaignRejectedWebhookEvent,
   CampaignSubmittedWebhookEvent,
@@ -886,6 +896,7 @@ export class Surge {
   attachments: API.Attachments = new API.Attachments(this);
   audiences: API.Audiences = new API.Audiences(this);
   blasts: API.Blasts = new API.Blasts(this);
+  blockedContacts: API.BlockedContacts = new API.BlockedContacts(this);
   campaigns: API.Campaigns = new API.Campaigns(this);
   contacts: API.Contacts = new API.Contacts(this);
   messages: API.Messages = new API.Messages(this);
@@ -901,6 +912,7 @@ Surge.Accounts = Accounts;
 Surge.Attachments = Attachments;
 Surge.Audiences = Audiences;
 Surge.Blasts = Blasts;
+Surge.BlockedContacts = BlockedContacts;
 Surge.Campaigns = Campaigns;
 Surge.Contacts = Contacts;
 Surge.Messages = Messages;
@@ -921,12 +933,14 @@ export declare namespace Surge {
     Accounts as Accounts,
     type Account as Account,
     type AccountStatus as AccountStatus,
+    type AccountUsage as AccountUsage,
     type Organization as Organization,
     type AccountsCursor as AccountsCursor,
     type AccountCreateParams as AccountCreateParams,
     type AccountUpdateParams as AccountUpdateParams,
     type AccountListParams as AccountListParams,
     type AccountRetrieveStatusParams as AccountRetrieveStatusParams,
+    type AccountRetrieveUsageParams as AccountRetrieveUsageParams,
   };
 
   export { Attachments as Attachments, type AttachmentGetFileResponse as AttachmentGetFileResponse };
@@ -940,6 +954,14 @@ export declare namespace Surge {
   };
 
   export { Blasts as Blasts, type Blast as Blast, type BlastCreateParams as BlastCreateParams };
+
+  export {
+    BlockedContacts as BlockedContacts,
+    type BlockedContact as BlockedContact,
+    type BlockedContactsCursor as BlockedContactsCursor,
+    type BlockedContactCreateParams as BlockedContactCreateParams,
+    type BlockedContactListParams as BlockedContactListParams,
+  };
 
   export {
     Campaigns as Campaigns,
@@ -1022,6 +1044,7 @@ export declare namespace Surge {
   export {
     Webhooks as Webhooks,
     type CallEndedWebhookEvent as CallEndedWebhookEvent,
+    type CallFlowEventCreatedWebhookEvent as CallFlowEventCreatedWebhookEvent,
     type CampaignApprovedWebhookEvent as CampaignApprovedWebhookEvent,
     type CampaignRejectedWebhookEvent as CampaignRejectedWebhookEvent,
     type CampaignSubmittedWebhookEvent as CampaignSubmittedWebhookEvent,
