@@ -26,7 +26,7 @@ describe('resource users', () => {
       first_name: 'Brian',
       last_name: "O'Conner",
       metadata: { email: 'boconner@toretti.family', user_id: '1234' },
-      photo_url: 'https://toretti.family/people/brian.jpg',
+      photo_url: 'https://images.example.com/avatars/brian.jpg',
     });
   });
 
@@ -60,7 +60,7 @@ describe('resource users', () => {
       first_name: 'Brian',
       last_name: "O'Conner",
       metadata: { email: 'boconner@toretti.family', user_id: '1234' },
-      photo_url: 'https://toretti.family/people/brian.jpg',
+      photo_url: 'https://images.example.com/avatars/brian.jpg',
     });
   });
 

@@ -208,14 +208,15 @@ export namespace Message {
       name: string | null;
 
       /**
-       * The canonical format of the phone number.
+       * The sender address: an E.164 phone number, a short code, or an alphanumeric
+       * sender ID.
        */
       number: string;
 
       /**
-       * Whether the phone number is local, toll-free, or short code
+       * Whether the phone number is alphanumeric, demo, local, short code, or toll-free
        */
-      type: 'local' | 'toll_free' | 'short_code' | 'demo';
+      type: 'alphanumeric' | 'demo' | 'local' | 'short_code' | 'toll_free';
     }
   }
 }

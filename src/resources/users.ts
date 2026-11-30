@@ -39,6 +39,10 @@ export class Users extends APIResource {
   /**
    * Updates an existing User object.
    *
+   * This endpoint validates every submitted `photo_url`, including a URL already
+   * stored on the user. Omit `photo_url` to keep the current avatar when you update
+   * other fields. Send `null` to clear it.
+   *
    * @example
    * ```ts
    * const user = await client.users.update(
@@ -139,7 +143,7 @@ export interface User {
   /**
    * URL of a photo to be used as the user's avatar.
    */
-  photo_url?: string;
+  photo_url?: string | null;
 }
 
 /**
@@ -169,9 +173,10 @@ export interface UserCreateParams {
   metadata?: { [key: string]: string };
 
   /**
-   * URL of a photo to be used as the user's avatar.
+   * HTTPS URL on port 443 with a public host and no credentials. Set to null to
+   * clear the user's avatar.
    */
-  photo_url?: string;
+  photo_url?: string | null;
 }
 
 export interface UserUpdateParams {
@@ -191,9 +196,10 @@ export interface UserUpdateParams {
   metadata?: { [key: string]: string };
 
   /**
-   * URL of a photo to be used as the user's avatar.
+   * HTTPS URL on port 443 with a public host and no credentials. Set to null to
+   * clear the user's avatar.
    */
-  photo_url?: string;
+  photo_url?: string | null;
 }
 
 export interface UserListParams extends CursorParams {}

@@ -159,14 +159,21 @@ export interface PhoneNumber {
   name: string | null;
 
   /**
-   * The phone number in E.164 format
+   * The sender address: an E.164 phone number, a short code, or an alphanumeric
+   * sender ID.
    */
   number: string;
 
   /**
-   * Whether the phone number is local, toll-free, or short code
+   * Whether the phone number is alphanumeric, local, short code, or toll-free
    */
-  type: 'local' | 'short_code' | 'toll_free';
+  type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
+
+  /**
+   * In phone number API responses, the outbound caller ID name registration ID
+   * (`cin_...`), or null if unassigned.
+   */
+  caller_id_name_id?: string | null;
 }
 
 export namespace PhoneNumber {
@@ -208,6 +215,13 @@ export interface PhoneNumberListAvailableNumbersResponse {
 }
 
 export interface PhoneNumberUpdateParams {
+  /**
+   * The outbound caller ID name registration ID (`cin_...`) from the same account.
+   * Use null to clear the assignment. Assignment requires an eligible local number
+   * that is active, fully provisioned, and unreleased.
+   */
+  caller_id_name_id?: string | null;
+
   /**
    * Campaign ID to attach this number to (`cpn_...`).
    */

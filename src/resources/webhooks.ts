@@ -1158,14 +1158,15 @@ export namespace PhoneNumberAttachedToCampaignWebhookEvent {
     name: string | null;
 
     /**
-     * The phone number in E.164 format
+     * The sender address: an E.164 phone number, a short code, or an alphanumeric
+     * sender ID.
      */
     number: string;
 
     /**
-     * Whether the phone number is local, toll-free, or short code
+     * Whether the phone number is alphanumeric, local, short code, or toll-free
      */
-    type: 'local' | 'short_code' | 'toll_free';
+    type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
   }
 
   export namespace Data {
@@ -1239,14 +1240,15 @@ export namespace PhoneNumberImportedWebhookEvent {
     name: string | null;
 
     /**
-     * The phone number in E.164 format
+     * The sender address: an E.164 phone number, a short code, or an alphanumeric
+     * sender ID.
      */
     number: string;
 
     /**
-     * Whether the phone number is local, toll-free, or short code
+     * Whether the phone number is alphanumeric, local, short code, or toll-free
      */
-    type: 'local' | 'short_code' | 'toll_free';
+    type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
   }
 
   export namespace Data {
