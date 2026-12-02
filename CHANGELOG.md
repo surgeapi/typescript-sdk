@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.55.0](https://github.com/surgeapi/typescript-sdk/compare/v0.54.0...v0.55.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** add blocked contacts and rename consent-flow types ([#87](https://github.com/surgeapi/typescript-sdk/issues/87))
+
+### Features
+
+* **api:** add blocked contacts and rename consent-flow types ([#87](https://github.com/surgeapi/typescript-sdk/issues/87)) ([269cd5e](https://github.com/surgeapi/typescript-sdk/commit/269cd5e85705264f8ee651f49c4854e6f785c7e1))
+
 ## [0.54.0](https://github.com/surgeapi/typescript-sdk/compare/v0.53.0...v0.54.0) (2026-11-03)
 
 
