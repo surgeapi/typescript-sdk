@@ -108,32 +108,32 @@ export interface TollFreeCampaign {
  * A consent flow returned on toll-free campaign responses.
  */
 export type TollFreeCampaignConsentFlow =
-  | TollFreeCampaignConsentFlow.UnionMember0
-  | TollFreeCampaignConsentFlow.UnionMember1
-  | TollFreeCampaignConsentFlow.UnionMember2
-  | TollFreeCampaignConsentFlow.UnionMember3
-  | TollFreeCampaignConsentFlow.Type;
+  | TollFreeCampaignConsentFlow.Verbal
+  | TollFreeCampaignConsentFlow.WebForm
+  | TollFreeCampaignConsentFlow.WebFormScreenshot
+  | TollFreeCampaignConsentFlow.Text
+  | TollFreeCampaignConsentFlow.PaperForm;
 
 export namespace TollFreeCampaignConsentFlow {
-  export interface UnionMember0 {
+  export interface Verbal {
     script: string;
 
     type: 'verbal';
   }
 
-  export interface UnionMember1 {
+  export interface WebForm {
     form_url: string;
 
     type: 'web_form';
   }
 
-  export interface UnionMember2 {
-    screenshot: UnionMember2.Screenshot;
+  export interface WebFormScreenshot {
+    screenshot: WebFormScreenshot.Screenshot;
 
     type: 'web_form';
   }
 
-  export namespace UnionMember2 {
+  export namespace WebFormScreenshot {
     export interface Screenshot {
       reason: 'behind_login' | 'under_construction' | 'other';
 
@@ -141,23 +141,23 @@ export namespace TollFreeCampaignConsentFlow {
     }
   }
 
-  export interface UnionMember3 {
+  export interface Text {
     type: 'text';
 
     keywords?: Array<string>;
   }
 
-  export interface Type {
+  export interface PaperForm {
     type: 'paper_form';
   }
 }
 
 export interface TollFreeCampaignCreateParams {
   consent_flows: Array<
-    | TollFreeCampaignCreateParams.UnionMember0
-    | TollFreeCampaignCreateParams.UnionMember1
-    | TollFreeCampaignCreateParams.UnionMember2
-    | TollFreeCampaignCreateParams.UnionMember3
+    | TollFreeCampaignCreateParams.Verbal
+    | TollFreeCampaignCreateParams.WebForm
+    | TollFreeCampaignCreateParams.Text
+    | TollFreeCampaignCreateParams.PaperForm
   >;
 
   /**
@@ -197,23 +197,23 @@ export interface TollFreeCampaignCreateParams {
 }
 
 export namespace TollFreeCampaignCreateParams {
-  export interface UnionMember0 {
+  export interface Verbal {
     script: string;
 
     type: 'verbal';
   }
 
-  export interface UnionMember1 {
+  export interface WebForm {
     owner: 'brand' | 'platform';
 
     type: 'web_form';
 
     form_url?: string;
 
-    screenshot?: UnionMember1.Screenshot;
+    screenshot?: WebForm.Screenshot;
   }
 
-  export namespace UnionMember1 {
+  export namespace WebForm {
     export interface Screenshot {
       reason: 'behind_login' | 'under_construction' | 'other';
 
@@ -223,7 +223,7 @@ export namespace TollFreeCampaignCreateParams {
     }
   }
 
-  export interface UnionMember2 {
+  export interface Text {
     file_urls: Array<string>;
 
     type: 'text';
@@ -231,7 +231,7 @@ export namespace TollFreeCampaignCreateParams {
     keywords?: Array<string>;
   }
 
-  export interface UnionMember3 {
+  export interface PaperForm {
     file_urls: Array<string>;
 
     type: 'paper_form';
@@ -240,10 +240,10 @@ export namespace TollFreeCampaignCreateParams {
 
 export interface TollFreeCampaignUpdateParams {
   consent_flows?: Array<
-    | TollFreeCampaignUpdateParams.UnionMember0
-    | TollFreeCampaignUpdateParams.UnionMember1
-    | TollFreeCampaignUpdateParams.UnionMember2
-    | TollFreeCampaignUpdateParams.UnionMember3
+    | TollFreeCampaignUpdateParams.Verbal
+    | TollFreeCampaignUpdateParams.WebForm
+    | TollFreeCampaignUpdateParams.Text
+    | TollFreeCampaignUpdateParams.PaperForm
   >;
 
   /**
@@ -278,23 +278,23 @@ export interface TollFreeCampaignUpdateParams {
 }
 
 export namespace TollFreeCampaignUpdateParams {
-  export interface UnionMember0 {
+  export interface Verbal {
     script: string;
 
     type: 'verbal';
   }
 
-  export interface UnionMember1 {
+  export interface WebForm {
     owner: 'brand' | 'platform';
 
     type: 'web_form';
 
     form_url?: string;
 
-    screenshot?: UnionMember1.Screenshot;
+    screenshot?: WebForm.Screenshot;
   }
 
-  export namespace UnionMember1 {
+  export namespace WebForm {
     export interface Screenshot {
       reason: 'behind_login' | 'under_construction' | 'other';
 
@@ -304,7 +304,7 @@ export namespace TollFreeCampaignUpdateParams {
     }
   }
 
-  export interface UnionMember2 {
+  export interface Text {
     file_urls: Array<string>;
 
     type: 'text';
@@ -312,7 +312,7 @@ export namespace TollFreeCampaignUpdateParams {
     keywords?: Array<string>;
   }
 
-  export interface UnionMember3 {
+  export interface PaperForm {
     file_urls: Array<string>;
 
     type: 'paper_form';

@@ -69,10 +69,13 @@ export namespace CallEndedWebhookEvent {
     initiated_at: string;
 
     /**
-     * The status of the call. For inbound embedded-phone calls, `no_answer` means no
-     * embedded user answered, even if the caller reached voicemail.
+     * The status of the call. `blocked` means the account's blocked contacts list
+     * rejected the caller before answering, with zero duration and zero billable
+     * minutes. For inbound embedded-phone calls, `no_answer` means no embedded user
+     * answered, even if the caller reached voicemail.
      */
     status:
+      | 'blocked'
       | 'busy'
       | 'canceled'
       | 'completed'
@@ -97,6 +100,136 @@ export namespace CallEndedWebhookEvent {
      * The E.164 phone number of the callee
      */
     to?: string | null;
+  }
+}
+
+export interface CallFlowEventCreatedWebhookEvent {
+  /**
+   * The ID of the account in which this event occurred
+   */
+  account_id: string;
+
+  /**
+   * The data associated with the event
+   */
+  data: CallFlowEventCreatedWebhookEvent.Data;
+
+  /**
+   * The timestamp when this event occurred, in ISO8601 format
+   */
+  timestamp: string;
+
+  /**
+   * The type of the event. Always `call_flow_event.created` for this event.
+   */
+  type: 'call_flow_event.created';
+}
+
+export namespace CallFlowEventCreatedWebhookEvent {
+  /**
+   * The data associated with the event
+   */
+  export interface Data {
+    /**
+     * The inbound call that reached the node
+     */
+    call: Data.Call;
+
+    /**
+     * The published call flow version used for this call
+     */
+    call_flow: Data.CallFlow;
+
+    /**
+     * The latest matched gather result for each IVR node, keyed by node ID
+     */
+    inputs: { [key: string]: Data.Inputs };
+
+    /**
+     * Metadata configured on the node, or an empty object
+     */
+    metadata: { [key: string]: string | number | boolean | null };
+
+    /**
+     * The event name configured on the node
+     */
+    name: string;
+  }
+
+  export namespace Data {
+    /**
+     * The inbound call that reached the node
+     */
+    export interface Call {
+      /**
+       * The unique identifier for the call
+       */
+      id: string;
+
+      contact: Call.Contact;
+
+      /**
+       * The caller's E.164 number
+       */
+      from: string | null;
+
+      initiated_at: string;
+
+      /**
+       * The Surge phone number ID
+       */
+      phone_number_id: string | null;
+
+      /**
+       * The Surge number called
+       */
+      to: string | null;
+    }
+
+    export namespace Call {
+      export interface Contact {
+        id: string;
+
+        email: string | null;
+
+        first_name: string | null;
+
+        last_name: string | null;
+
+        metadata: { [key: string]: unknown };
+
+        phone_number: string;
+      }
+    }
+
+    /**
+     * The published call flow version used for this call
+     */
+    export interface CallFlow {
+      /**
+       * The call flow ID
+       */
+      id: string;
+
+      version: number;
+    }
+
+    export interface Inputs {
+      /**
+       * Digits entered by the caller
+       */
+      digits: string | null;
+
+      /**
+       * Matched option key
+       */
+      option: string | null;
+
+      /**
+       * Recognized speech
+       */
+      speech: string | null;
+    }
   }
 }
 
@@ -1025,14 +1158,15 @@ export namespace PhoneNumberAttachedToCampaignWebhookEvent {
     name: string | null;
 
     /**
-     * The phone number in E.164 format
+     * The sender address: an E.164 phone number, a short code, or an alphanumeric
+     * sender ID.
      */
     number: string;
 
     /**
-     * Whether the phone number is local, toll-free, or short code
+     * Whether the phone number is alphanumeric, local, short code, or toll-free
      */
-    type: 'local' | 'short_code' | 'toll_free';
+    type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
   }
 
   export namespace Data {
@@ -1106,14 +1240,15 @@ export namespace PhoneNumberImportedWebhookEvent {
     name: string | null;
 
     /**
-     * The phone number in E.164 format
+     * The sender address: an E.164 phone number, a short code, or an alphanumeric
+     * sender ID.
      */
     number: string;
 
     /**
-     * Whether the phone number is local, toll-free, or short code
+     * Whether the phone number is alphanumeric, local, short code, or toll-free
      */
-    type: 'local' | 'short_code' | 'toll_free';
+    type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
   }
 
   export namespace Data {
@@ -1206,6 +1341,7 @@ export namespace RecordingCompletedWebhookEvent {
        * The status of the call
        */
       status:
+        | 'blocked'
         | 'busy'
         | 'canceled'
         | 'completed'
@@ -1311,6 +1447,7 @@ export namespace VoicemailReceivedWebhookEvent {
        * The status of the call
        */
       status:
+        | 'blocked'
         | 'busy'
         | 'canceled'
         | 'completed'
@@ -1341,6 +1478,7 @@ export namespace VoicemailReceivedWebhookEvent {
 
 export type UnwrapWebhookEvent =
   | CallEndedWebhookEvent
+  | CallFlowEventCreatedWebhookEvent
   | CampaignApprovedWebhookEvent
   | CampaignRejectedWebhookEvent
   | CampaignSubmittedWebhookEvent
@@ -1361,6 +1499,7 @@ export type UnwrapWebhookEvent =
 export declare namespace Webhooks {
   export {
     type CallEndedWebhookEvent as CallEndedWebhookEvent,
+    type CallFlowEventCreatedWebhookEvent as CallFlowEventCreatedWebhookEvent,
     type CampaignApprovedWebhookEvent as CampaignApprovedWebhookEvent,
     type CampaignRejectedWebhookEvent as CampaignRejectedWebhookEvent,
     type CampaignSubmittedWebhookEvent as CampaignSubmittedWebhookEvent,

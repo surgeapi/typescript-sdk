@@ -62,6 +62,9 @@ export class PhoneNumbers extends APIResource {
   /**
    * Browse purchasable phone numbers from Surge inventory before buying.
    *
+   * Use country=AU to browse Australian mobile numbers with an approved Australia
+   * registration.
+   *
    * Pagination cursors are always null for now.
    *
    * @example
@@ -69,7 +72,6 @@ export class PhoneNumbers extends APIResource {
    * // Automatically fetches more pages as needed.
    * for await (const phoneNumberListAvailableNumbersResponse of client.phoneNumbers.listAvailableNumbers(
    *   'acct_01j9a43avnfqzbjfch6pygv1td',
-   *   { type: 'local' },
    * )) {
    *   // ...
    * }
@@ -77,7 +79,7 @@ export class PhoneNumbers extends APIResource {
    */
   listAvailableNumbers(
     accountID: string,
-    query: PhoneNumberListAvailableNumbersParams,
+    query: PhoneNumberListAvailableNumbersParams | null | undefined = {},
     options?: RequestOptions,
   ): PagePromise<PhoneNumberListAvailableNumbersResponsesCursor, PhoneNumberListAvailableNumbersResponse> {
     return this._client.getAPIList(
@@ -157,14 +159,21 @@ export interface PhoneNumber {
   name: string | null;
 
   /**
-   * The phone number in E.164 format
+   * The sender address: an E.164 phone number, a short code, or an alphanumeric
+   * sender ID.
    */
   number: string;
 
   /**
-   * Whether the phone number is local, toll-free, or short code
+   * Whether the phone number is alphanumeric, local, short code, or toll-free
    */
-  type: 'local' | 'short_code' | 'toll_free';
+  type: 'alphanumeric' | 'local' | 'short_code' | 'toll_free';
+
+  /**
+   * In phone number API responses, the outbound caller ID name registration ID
+   * (`cin_...`), or null if unassigned.
+   */
+  caller_id_name_id?: string | null;
 }
 
 export namespace PhoneNumber {
@@ -191,7 +200,7 @@ export interface PhoneNumberListAvailableNumbersResponse {
   /**
    * ISO country code for the phone number
    */
-  country: 'US' | 'CA';
+  country: 'US' | 'CA' | 'AU';
 
   /**
    * The phone number in E.164 format
@@ -199,12 +208,20 @@ export interface PhoneNumberListAvailableNumbersResponse {
   number: string;
 
   /**
-   * Whether the phone number is local or toll-free
+   * The inventory type of the available phone number. Purchased Australian mobile
+   * numbers use the local type.
    */
-  type: 'local' | 'toll_free';
+  type: 'local' | 'toll_free' | 'mobile';
 }
 
 export interface PhoneNumberUpdateParams {
+  /**
+   * The outbound caller ID name registration ID (`cin_...`) from the same account.
+   * Use null to clear the assignment. Assignment requires an eligible local number
+   * that is active, fully provisioned, and unreleased.
+   */
+  caller_id_name_id?: string | null;
+
   /**
    * Campaign ID to attach this number to (`cpn_...`).
    */
@@ -225,19 +242,20 @@ export interface PhoneNumberListParams extends CursorParams {}
 
 export interface PhoneNumberListAvailableNumbersParams extends CursorParams {
   /**
-   * Whether to search for local or toll-free numbers.
-   */
-  type: 'local' | 'toll_free';
-
-  /**
-   * Filter by 3-digit area code.
+   * Filter by 3-digit area code for US and Canadian numbers.
    */
   area_code?: string;
 
   /**
    * ISO country code to search in.
    */
-  country?: 'US' | 'CA';
+  country?: 'US' | 'CA' | 'AU';
+
+  /**
+   * Number type to search for. For US and Canada, specify local or toll_free, or
+   * supply an area code to infer the type. Defaults to mobile for AU.
+   */
+  type?: 'local' | 'toll_free' | 'mobile';
 }
 
 export interface PhoneNumberPurchaseParams {
@@ -246,6 +264,12 @@ export interface PhoneNumberPurchaseParams {
    * will be inferred.
    */
   area_code?: string;
+
+  /**
+   * ISO country code for inventory. AU requires an approved Australia registration
+   * and searches mobile numbers only.
+   */
+  country?: 'US' | 'CA' | 'AU';
 
   /**
    * Latitude to search for nearby phone numbers. Must be used with longitude. If
@@ -277,10 +301,10 @@ export interface PhoneNumberPurchaseParams {
   phone_number?: string;
 
   /**
-   * Whether the phone number is local or toll-free. Can be omitted if area_code or
-   * latitude/longitude are provided.
+   * Number type to search for. Defaults to mobile for AU. For US and Canada, the
+   * type can be inferred from area_code or latitude and longitude.
    */
-  type?: 'local' | 'toll_free';
+  type?: 'local' | 'toll_free' | 'mobile';
 }
 
 export declare namespace PhoneNumbers {
