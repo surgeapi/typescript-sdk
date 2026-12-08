@@ -116,6 +116,7 @@ export {
   type MessageFailedWebhookEvent,
   type MessageReceivedWebhookEvent,
   type MessageSentWebhookEvent,
+  type NumberImportFailedWebhookEvent,
   type PhoneNumberAttachedToCampaignWebhookEvent,
   type PhoneNumberImportedWebhookEvent,
   type RecordingCompletedWebhookEvent,

@@ -1104,6 +1104,50 @@ export namespace MessageSentWebhookEvent {
   }
 }
 
+export interface NumberImportFailedWebhookEvent {
+  /**
+   * The ID of the account in which this event occurred
+   */
+  account_id: string;
+
+  /**
+   * The data associated with the event
+   */
+  data: NumberImportFailedWebhookEvent.Data;
+
+  /**
+   * The timestamp when this event occurred, in ISO8601 format
+   */
+  timestamp: string;
+
+  /**
+   * The type of the event. Always `number_import.failed` for this event.
+   */
+  type: 'number_import.failed';
+}
+
+export namespace NumberImportFailedWebhookEvent {
+  /**
+   * The data associated with the event
+   */
+  export interface Data {
+    /**
+     * The unique identifier for the import request
+     */
+    id: string;
+
+    /**
+     * The customer-visible reason the import could not be completed
+     */
+    failure_reason: string;
+
+    /**
+     * The E.164 phone numbers in the import request
+     */
+    phone_numbers: Array<string>;
+  }
+}
+
 export interface PhoneNumberAttachedToCampaignWebhookEvent {
   /**
    * The ID of the account in which this event occurred
@@ -1491,6 +1535,7 @@ export type UnwrapWebhookEvent =
   | MessageFailedWebhookEvent
   | MessageReceivedWebhookEvent
   | MessageSentWebhookEvent
+  | NumberImportFailedWebhookEvent
   | PhoneNumberAttachedToCampaignWebhookEvent
   | PhoneNumberImportedWebhookEvent
   | RecordingCompletedWebhookEvent
@@ -1512,6 +1557,7 @@ export declare namespace Webhooks {
     type MessageFailedWebhookEvent as MessageFailedWebhookEvent,
     type MessageReceivedWebhookEvent as MessageReceivedWebhookEvent,
     type MessageSentWebhookEvent as MessageSentWebhookEvent,
+    type NumberImportFailedWebhookEvent as NumberImportFailedWebhookEvent,
     type PhoneNumberAttachedToCampaignWebhookEvent as PhoneNumberAttachedToCampaignWebhookEvent,
     type PhoneNumberImportedWebhookEvent as PhoneNumberImportedWebhookEvent,
     type RecordingCompletedWebhookEvent as RecordingCompletedWebhookEvent,
