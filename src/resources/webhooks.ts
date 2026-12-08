@@ -233,6 +233,138 @@ export namespace CallFlowEventCreatedWebhookEvent {
   }
 }
 
+export interface CallerIDNameApprovedWebhookEvent {
+  /**
+   * The ID of the account in which this event occurred
+   */
+  account_id: string;
+
+  /**
+   * The data associated with the event
+   */
+  data: CallerIDNameApprovedWebhookEvent.Data;
+
+  /**
+   * The timestamp when this event occurred, in ISO8601 format
+   */
+  timestamp: string;
+
+  /**
+   * The type of the event. Always `caller_id_name.approved` for this event.
+   */
+  type: 'caller_id_name.approved';
+}
+
+export namespace CallerIDNameApprovedWebhookEvent {
+  /**
+   * The data associated with the event
+   */
+  export interface Data {
+    /**
+     * The caller ID name registration ID
+     */
+    id: string;
+
+    /**
+     * The registered caller ID name
+     */
+    display_name: string;
+
+    /**
+     * The registration status. Always `approved` for this event.
+     */
+    status: 'approved';
+  }
+}
+
+export interface CallerIDNameRejectedWebhookEvent {
+  /**
+   * The ID of the account in which this event occurred
+   */
+  account_id: string;
+
+  /**
+   * The data associated with the event
+   */
+  data: CallerIDNameRejectedWebhookEvent.Data;
+
+  /**
+   * The timestamp when this event occurred, in ISO8601 format
+   */
+  timestamp: string;
+
+  /**
+   * The type of the event. Always `caller_id_name.rejected` for this event.
+   */
+  type: 'caller_id_name.rejected';
+}
+
+export namespace CallerIDNameRejectedWebhookEvent {
+  /**
+   * The data associated with the event
+   */
+  export interface Data {
+    /**
+     * The caller ID name registration ID
+     */
+    id: string;
+
+    /**
+     * The registered caller ID name
+     */
+    display_name: string;
+
+    /**
+     * The registration status. Always `rejected` for this event.
+     */
+    status: 'rejected';
+  }
+}
+
+export interface CallerIDNameSubmittedWebhookEvent {
+  /**
+   * The ID of the account in which this event occurred
+   */
+  account_id: string;
+
+  /**
+   * The data associated with the event
+   */
+  data: CallerIDNameSubmittedWebhookEvent.Data;
+
+  /**
+   * The timestamp when this event occurred, in ISO8601 format
+   */
+  timestamp: string;
+
+  /**
+   * The type of the event. Always `caller_id_name.submitted` for this event.
+   */
+  type: 'caller_id_name.submitted';
+}
+
+export namespace CallerIDNameSubmittedWebhookEvent {
+  /**
+   * The data associated with the event
+   */
+  export interface Data {
+    /**
+     * The caller ID name registration ID
+     */
+    id: string;
+
+    /**
+     * The registered caller ID name
+     */
+    display_name: string;
+
+    /**
+     * The registration status. Always `in_review` for this event.
+     */
+    status: 'in_review';
+  }
+}
+
 export interface CampaignApprovedWebhookEvent {
   /**
    * The ID of the account in which this event occurred
@@ -1523,6 +1655,9 @@ export namespace VoicemailReceivedWebhookEvent {
 export type UnwrapWebhookEvent =
   | CallEndedWebhookEvent
   | CallFlowEventCreatedWebhookEvent
+  | CallerIDNameApprovedWebhookEvent
+  | CallerIDNameRejectedWebhookEvent
+  | CallerIDNameSubmittedWebhookEvent
   | CampaignApprovedWebhookEvent
   | CampaignRejectedWebhookEvent
   | CampaignSubmittedWebhookEvent
@@ -1545,6 +1680,9 @@ export declare namespace Webhooks {
   export {
     type CallEndedWebhookEvent as CallEndedWebhookEvent,
     type CallFlowEventCreatedWebhookEvent as CallFlowEventCreatedWebhookEvent,
+    type CallerIDNameApprovedWebhookEvent as CallerIDNameApprovedWebhookEvent,
+    type CallerIDNameRejectedWebhookEvent as CallerIDNameRejectedWebhookEvent,
+    type CallerIDNameSubmittedWebhookEvent as CallerIDNameSubmittedWebhookEvent,
     type CampaignApprovedWebhookEvent as CampaignApprovedWebhookEvent,
     type CampaignRejectedWebhookEvent as CampaignRejectedWebhookEvent,
     type CampaignSubmittedWebhookEvent as CampaignSubmittedWebhookEvent,

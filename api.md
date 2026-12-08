@@ -187,6 +187,9 @@ Types:
 
 - <code><a href="./src/resources/webhooks.ts">CallEndedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CallFlowEventCreatedWebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">CallerIDNameApprovedWebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">CallerIDNameRejectedWebhookEvent</a></code>
+- <code><a href="./src/resources/webhooks.ts">CallerIDNameSubmittedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignApprovedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignRejectedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks.ts">CampaignSubmittedWebhookEvent</a></code>
