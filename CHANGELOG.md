@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.56.0](https://github.com/surgeapi/typescript-sdk/compare/v0.55.0...v0.56.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add caller ID name webhooks and clarify US eligibility ([889af0f](https://github.com/surgeapi/typescript-sdk/commit/889af0f1366a53a51cd34e887479082bae817e35))
+* **api:** add the number import failure webhook ([7fcbc43](https://github.com/surgeapi/typescript-sdk/commit/7fcbc439852475bb00ca7d7a0ec019de67ac2a24))
+
 ## [0.55.0](https://github.com/surgeapi/typescript-sdk/compare/v0.54.0...v0.55.0) (2026-12-02)
 
 
