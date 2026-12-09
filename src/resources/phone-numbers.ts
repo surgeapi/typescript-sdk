@@ -217,8 +217,8 @@ export interface PhoneNumberListAvailableNumbersResponse {
 export interface PhoneNumberUpdateParams {
   /**
    * The outbound caller ID name registration ID (`cin_...`) from the same account.
-   * Use null to clear the assignment. Assignment requires an eligible local number
-   * that is active, fully provisioned, and unreleased.
+   * Use null to clear the assignment. Assignment requires an eligible US local
+   * number that is active, fully provisioned, and unreleased.
    */
   caller_id_name_id?: string | null;
 
